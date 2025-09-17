@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="m-0">Admin Dashboard</h4>
+  <div>
+    {% if session.get('is_admin') %}
+    <a href="{{ url_for('admin_candidates') }}" class="btn btn-primary btn-sm">Manage Candidates</a>
+    <a href="{{ url_for('admin_logout') }}" class="btn btn-outline-secondary btn-sm">Logout</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small">Total Users</div>
+        <div class="fs-3">{{ total_users }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small">Total Votes</div>
+        <div class="fs-3">{{ total_votes }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h6 class="mb-3">Recent Registrations</h6>
+    <div class="table-responsive">
+      <table class="table table-sm">
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Verified</th><th>Voted</th></tr></thead>
+        <tbody>
+          {% for u in voters %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ 'Yes' if u.is_verified else 'No' }}</td>
+            <td>{{ 'Yes' if u.has_voted else 'No' }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-muted">No data.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h6 class="mb-3">Live Results</h6>
+    <ul class="list-group list-group-flush">
+      {% for c in candidates %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ c.name }} <small class="text-muted">({{ c.party or 'Independent' }})</small></span>
+        <span class="badge bg-primary rounded-pill">{{ c.vote_count or 0 }}</span>
+      </li>
+      {% else %}
+      <li class="list-group-item">No candidates.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

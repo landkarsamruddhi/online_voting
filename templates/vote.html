@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Cast Your Vote</h5>
+        <form method="post">
+          <div class="list-group">
+            {% for c in candidates %}
+            <label class="list-group-item d-flex align-items-center gap-3">
+              <input class="form-check-input" type="radio" name="candidate_id" value="{{ c.id }}">
+              <div>
+                <div class="fw-semibold">{{ c.name }}</div>
+                <div class="text-muted small">{{ c.party or 'Independent' }}</div>
+              </div>
+            </label>
+            {% else %}
+            <div class="text-muted">No candidates available.</div>
+            {% endfor %}
+          </div>
+          <button class="btn btn-success mt-3">Submit Vote</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

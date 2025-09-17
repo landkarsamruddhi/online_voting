@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="m-0">Manage Candidates</h4>
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm">Back</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form class="row g-2" method="post">
+      <input type="hidden" name="action" value="add">
+      <div class="col-md-5">
+        <input name="name" class="form-control" placeholder="Candidate name" required>
+      </div>
+      <div class="col-md-5">
+        <input name="party" class="form-control" placeholder="Party (optional)">
+      </div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-success">Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>#</th><th>Name</th><th>Party</th><th>Votes</th><th></th></tr></thead>
+        <tbody>
+          {% for c in candidates %}
+          <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.party or '—' }}</td>
+            <td>{{ c.vote_count or 0 }}</td>
+            <td class="text-end">
+              <form method="post" onsubmit="return confirm('Delete candidate?')">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="candidate_id" value="{{ c.id }}">
+                <button class="btn btn-outline-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-muted">No candidates yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
